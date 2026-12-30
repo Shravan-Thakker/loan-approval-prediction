@@ -1,12 +1,14 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 st.set_page_config(page_title="Loan Approval Predictor", page_icon="🏦", layout="wide")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("/Users/shravanthakker/Documents/jupiter learning/loan-approval-prediction/models/loan_approval_model.pkl")
+    model_path = Path(__file__).resolve().parents[1] / "models" / "loan_approval_model.pkl"
+    return joblib.load(model_path)
 
 model = load_model()
 
